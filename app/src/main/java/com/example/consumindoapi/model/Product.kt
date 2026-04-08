@@ -1,12 +1,12 @@
 package com.example.consumindoapi.model
 
-data class Product(
-    val id: Int,
-    val title: String,
-    val description: String,
-    val category: String,
-    val price: Double,
-    val images: List<String>
+import com.google.gson.annotations.SerializedName
+
+data class AtigoPrada(
+    @SerializedName("id") val identificadorPrada: Int,
+    @SerializedName("title") val tituloPrada: String,
+    @SerializedName("description") val detalhesPrada: String,
+    @SerializedName("category") val secaoPrada: String,
+    @SerializedName("price") val valorDaPeca: Double,
+    @SerializedName("images") val fotosDaPeca: List<String>
 )
-
-

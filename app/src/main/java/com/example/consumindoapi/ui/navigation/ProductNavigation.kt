@@ -9,30 +9,29 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.consumindoapi.ui.products.ProductDetailScreen
 import com.example.consumindoapi.ui.products.ProductsScreen
-import com.example.consumindoapi.viewmodel.ProductViewModel
+import com.example.consumindoapi.viewmodel.PradaCatalogViewModel
 
 @Composable
 fun ProductNavigation() {
-    val productViewModel: ProductViewModel = viewModel()
-    val uiState by productViewModel.uiState.collectAsState()
+    val pradaViewModel: PradaCatalogViewModel = viewModel()
+    val estadoDaLoja by pradaViewModel.estadoLoja.collectAsState()
     
-    var selectedProductId by remember { mutableStateOf<Int?>(null) }
+    var idArtigoSelecionado by remember { mutableStateOf<Int?>(null) }
     
-    val selectedProduct = uiState.products.find { it.id == selectedProductId }
+    val artigoSelecionado = estadoDaLoja.artigos.find { it.identificadorPrada == idArtigoSelecionado }
 
-    if (selectedProduct != null) {
+    if (artigoSelecionado != null) {
         ProductDetailScreen(
-            product = selectedProduct,
-            onBackClick = { selectedProductId = null }
+            artigoPrada = artigoSelecionado,
+            onBackClick = { idArtigoSelecionado = null }
         )
     } else {
         ProductsScreen(
-            uiState = uiState,
-            onRetry = { productViewModel.load() },
+            estadoDaLoja = estadoDaLoja,
+            onRetry = { pradaViewModel.atualizarLoja() },
             onProductClick = { productId ->
-                selectedProductId = productId
+                idArtigoSelecionado = productId
             }
         )
     }
 }
-

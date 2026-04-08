@@ -17,12 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.consumindoapi.model.Product
+import com.example.consumindoapi.model.AtigoPrada
 import com.example.consumindoapi.ui.theme.Yellow
 
 @Composable
 fun ProductCard(
-    product: Product,
+    artigoPrada: AtigoPrada,
     onClick: () -> Unit = {}
 ) {
     ElevatedCard(
@@ -34,7 +34,7 @@ fun ProductCard(
         )
     ) {
         Row(modifier = Modifier.padding(12.dp)) {
-            ProductImage(imageUrl = product.images.firstOrNull(), title = product.title)
+            ProductImage(imageUrl = artigoPrada.fotosDaPeca.firstOrNull(), title = artigoPrada.tituloPrada)
             Spacer(modifier = Modifier.width(12.dp))
             Column(
                 modifier = Modifier
@@ -43,18 +43,18 @@ fun ProductCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = product.title,
+                    text = artigoPrada.tituloPrada,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = product.description,
+                    text = artigoPrada.detalhesPrada,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Valor: $ ${String.format("%.2f", product.price)}",
+                    text = "Valor: $ ${String.format("%.2f", artigoPrada.valorDaPeca)}",
                     fontWeight = FontWeight.SemiBold,
                     color = Yellow
                 )

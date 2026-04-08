@@ -1,10 +1,9 @@
 package com.example.consumindoapi.network
 
-import com.example.consumindoapi.model.ProductsResponse
+import com.example.consumindoapi.model.PradaCatalogResponse
 import retrofit2.http.GET
 
-interface ProductsApi {
+interface PradaStoreApi {
     @GET("products")
-    suspend fun getProducts(): ProductsResponse
+    suspend fun fetchPradaCatalog(): PradaCatalogResponse
 }
-

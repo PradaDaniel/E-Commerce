@@ -2,41 +2,41 @@ package com.example.consumindoapi.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.consumindoapi.model.Product
-import com.example.consumindoapi.network.ApiClient
-import com.example.consumindoapi.network.ProductsApi
+import com.example.consumindoapi.model.AtigoPrada
+import com.example.consumindoapi.network.PradaNetworkClient
+import com.example.consumindoapi.network.PradaStoreApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class ProductUiState(
-    val products: List<Product> = emptyList(),
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null
+data class PradaStoreState(
+    val artigos: List<AtigoPrada> = emptyList(),
+    val isCarregando: Boolean = false,
+    val mensagemErro: String? = null
 )
 
-class ProductViewModel : ViewModel() {
+class PradaCatalogViewModel : ViewModel() {
 
-    private val productsApi: ProductsApi = ApiClient.productsApi
+    private val pradaApi: PradaStoreApi = PradaNetworkClient.pradaApi
 
-    private val _uiState = MutableStateFlow(ProductUiState())
-    val uiState: StateFlow<ProductUiState> = _uiState.asStateFlow()
+    private val _estadoLoja = MutableStateFlow(PradaStoreState())
+    val estadoLoja: StateFlow<PradaStoreState> = _estadoLoja.asStateFlow()
 
     init {
-        load()
+        atualizarLoja()
     }
 
-    fun load() {
+    fun atualizarLoja() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
+            _estadoLoja.value = _estadoLoja.value.copy(isCarregando = true, mensagemErro = null)
 
             try {
-                val response = productsApi.getProducts()
-                _uiState.value = ProductUiState(products = response.products)
+                val response = pradaApi.fetchPradaCatalog()
+                _estadoLoja.value = PradaStoreState(artigos = response.listaDeItens)
             } catch (e: Exception) {
-                _uiState.value =
-                    ProductUiState(errorMessage = e.message ?: "Erro ao carregar produtos")
+                _estadoLoja.value =
+                    PradaStoreState(mensagemErro = e.message ?: "Erro ao carregar catálogo da Prada")
             }
         }
     }

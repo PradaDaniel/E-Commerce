@@ -3,18 +3,17 @@ package com.example.consumindoapi.network
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-object ApiClient {
-    private const val BASE_URL = "https://dummyjson.com/"
+object PradaNetworkClient {
+    private const val PRADA_API_HOST = "https://dummyjson.com/"
 
-    private val retrofit: Retrofit by lazy {
+    private val comunicadorRest: Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(PRADA_API_HOST)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
 
-    val productsApi: ProductsApi by lazy {
-        retrofit.create(ProductsApi::class.java)
+    val pradaApi: PradaStoreApi by lazy {
+        comunicadorRest.create(PradaStoreApi::class.java)
     }
 }
-

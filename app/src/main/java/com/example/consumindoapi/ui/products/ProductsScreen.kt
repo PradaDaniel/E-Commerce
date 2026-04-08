@@ -16,17 +16,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.consumindoapi.viewmodel.ProductUiState
+import com.example.consumindoapi.viewmodel.PradaStoreState
 
 @Composable
 fun ProductsScreen(
-    uiState: ProductUiState,
+    estadoDaLoja: PradaStoreState,
     onRetry: () -> Unit,
     onProductClick: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     when {
-        uiState.isLoading -> {
+        estadoDaLoja.isCarregando -> {
             Column(
                 modifier = modifier
                     .fillMaxSize()
@@ -42,7 +42,7 @@ fun ProductsScreen(
             }
         }
 
-        uiState.errorMessage != null -> {
+        estadoDaLoja.mensagemErro != null -> {
             Column(
                 modifier = modifier
                     .fillMaxSize()
@@ -51,7 +51,7 @@ fun ProductsScreen(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(text = uiState.errorMessage)
+                Text(text = estadoDaLoja.mensagemErro)
                 Button(onClick = onRetry, modifier = Modifier.padding(top = 12.dp)) {
                     Text(text = "Tentar novamente")
                 }
@@ -66,10 +66,10 @@ fun ProductsScreen(
                 contentPadding = PaddingValues(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(uiState.products, key = { it.id }) { product ->
+                items(estadoDaLoja.artigos, key = { it.identificadorPrada }) { artigo ->
                     ProductCard(
-                        product = product,
-                        onClick = { onProductClick(product.id) }
+                        artigoPrada = artigo,
+                        onClick = { onProductClick(artigo.identificadorPrada) }
                     )
                 }
             }

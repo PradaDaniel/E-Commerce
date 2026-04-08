@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.example.consumindoapi.model.Product
+import com.example.consumindoapi.model.AtigoPrada
 import com.example.consumindoapi.ui.theme.Black
 import com.example.consumindoapi.ui.theme.LightGray
 import com.example.consumindoapi.ui.theme.Orange
@@ -38,7 +38,7 @@ import com.example.consumindoapi.ui.theme.Yellow
 
 @Composable
 fun ProductDetailScreen(
-    product: Product,
+    artigoPrada: AtigoPrada,
     onBackClick: () -> Unit
 ) {
     Column(
@@ -72,10 +72,10 @@ fun ProductDetailScreen(
         }
 
         // Imagem principal
-        if (product.images.isNotEmpty()) {
+        if (artigoPrada.fotosDaPeca.isNotEmpty()) {
             AsyncImage(
-                model = product.images.first(),
-                contentDescription = product.title,
+                model = artigoPrada.fotosDaPeca.first(),
+                contentDescription = artigoPrada.tituloPrada,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(300.dp),
@@ -84,7 +84,7 @@ fun ProductDetailScreen(
         }
 
         // Galeria de imagens adicionais
-        if (product.images.size > 1) {
+        if (artigoPrada.fotosDaPeca.size > 1) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
@@ -102,10 +102,10 @@ fun ProductDetailScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(product.images.drop(1)) { imageUrl ->
+                items(artigoPrada.fotosDaPeca.drop(1)) { imageUrl ->
                     AsyncImage(
                         model = imageUrl,
-                        contentDescription = product.title,
+                        contentDescription = artigoPrada.tituloPrada,
                         modifier = Modifier
                             .size(100.dp)
                             .background(Color.White),
@@ -124,7 +124,7 @@ fun ProductDetailScreen(
         ) {
             // Título
             Text(
-                text = product.title,
+                text = artigoPrada.tituloPrada,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
@@ -134,7 +134,7 @@ fun ProductDetailScreen(
 
             // Categoria
             Text(
-                text = "Categoria: ${product.category}",
+                text = "Categoria: ${artigoPrada.secaoPrada}",
                 fontSize = 14.sp,
                 color = Color.Gray,
                 fontWeight = FontWeight.SemiBold
@@ -153,7 +153,7 @@ fun ProductDetailScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = product.description,
+                text = artigoPrada.detalhesPrada,
                 fontSize = 14.sp,
                 color = Color.DarkGray,
                 lineHeight = 20.sp
@@ -178,7 +178,7 @@ fun ProductDetailScreen(
                 )
 
                 Text(
-                    text = "$ ${String.format("%.2f", product.price)}",
+                    text = "$ ${String.format("%.2f", artigoPrada.valorDaPeca)}",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = Yellow

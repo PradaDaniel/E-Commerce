@@ -1,6 +1,7 @@
 package com.example.consumindoapi.model
 
-data class ProductsResponse(
-    val products: List<Product>
-)
+import com.google.gson.annotations.SerializedName
 
+data class PradaCatalogResponse(
+    @SerializedName("products") val listaDeItens: List<AtigoPrada>
+)
